@@ -23,7 +23,9 @@ jobs:
       - name: Install FIR dependencies
         run: python -m pip install --upgrade pip numpy pandas
       - name: Compile FIR sources
-        run: python -m py_compile simulate_fir.py fir_incremental_prediction.py fir_cross_environment.py fir_cross_environment_operating_check.py
+        run: python -m py_compile simulate_fir.py fir_incremental_prediction.py fir_cross_environment.py fir_cross_environment_operating_check.py experimental_testbed/simulator.py
+      - name: Test experimental testbed
+        run: python -m unittest discover -s experimental_testbed -p 'test_*.py' -v
       - name: Run FIR synthetic validation
         run: python simulate_fir.py --outdir artifacts/fir --seed 20261124 --bootstrap 10000
       - name: Run supplementary nested prediction diagnostic
